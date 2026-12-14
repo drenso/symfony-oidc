@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\PostRector\Rector\NameImportingPostRector;
 
 return RectorConfig::configure()
   ->withCache('./var/cache/rector', FileCacheStorage::class)
@@ -13,7 +12,11 @@ return RectorConfig::configure()
   ->withImportNames()
   ->withPhpSets()
   ->withSkip([
-    NameImportingPostRector::class => [
+    Rector\PostRector\Rector\NameImportingPostRector::class => [
+      './src/OidcClient.php',
+    ],
+    Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class => [
+      './config/**',
       './src/OidcClient.php',
     ],
   ]);
